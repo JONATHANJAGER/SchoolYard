@@ -1,0 +1,20 @@
+/* Mobile classroom: uses the existing academy theme and progress state. */
+.mobile-school-continue{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.mobile-school-continue h2,.mobile-instructor-status h3{margin:0 0 8px}
+.mobile-school-continue p,.mobile-instructor-status p{margin:0}
+.mobile-instructor-status{margin-bottom:24px}
+.mobile-school-catalog,.mobile-school-lessons{margin:24px 0}
+.mobile-course-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.mobile-course-card,.mobile-session{color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:10px;padding:12px;display:flex;gap:8px}
+.mobile-course-card{flex-direction:column;min-height:70px;justify-content:center}
+.mobile-course-card.selected{outline:2px solid currentColor;outline-offset:2px}
+.mobile-course-card span,.mobile-session small{font-size:.85em;opacity:.8}
+.mobile-week{margin:12px 0}
+.mobile-session-list{display:grid;gap:8px}
+.mobile-session{align-items:center;justify-content:space-between;min-height:48px}
+.mobile-session span:first-child{min-width:0;overflow-wrap:anywhere}
+.mobile-session small{display:block;margin-top:4px}
+.mobile-session-action{white-space:nowrap}
+.mobile-session.locked{opacity:.65;border-style:dashed}
+.mobile-course-card:focus-visible,.mobile-session:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:600px){.mobile-school-continue{align-items:stretch;flex-direction:column}.mobile-school-continue .btn{width:100%}.mobile-course-list{grid-template-columns:1fr}.mobile-session{padding:10px}}
