@@ -18,3 +18,8 @@
 .mobile-session.locked{opacity:.65;border-style:dashed}
 .mobile-course-card:focus-visible,.mobile-session:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:600px){.mobile-school-continue{align-items:stretch;flex-direction:column}.mobile-school-continue .btn{width:100%}.mobile-course-list{grid-template-columns:1fr}.mobile-session{padding:10px}}
+.mobile-school-lessons h2 {scroll-margin-top: 100px;}
+@media (max-width:790px){
+ .notes-area,.text-field,#courseSearch,#courseOutlineSearch {font-size:16px;}
+ .mobile-session,.mobile-course-card,.mobile-school-continue .btn {min-height:44px;}
+}

@@ -1,6 +1,17 @@
-/* Optional offline PWA shell: remains under GitHub Pages repository scope. */
-const CACHE='cyber-course-academy-2026-11-07-schoolyard-mobile-v1';
-const PRECACHE=['./','./index.html','./styles.css','./layout-v4.css','./lab-upgrade.css','./mobile-school.css','./lab-upgrade.js','./app.js','./manifest.webmanifest','./assets/favicon.svg','./data/curriculum.js','./data/curriculum.json','./materials/Gemini_Nine_Course_Architecture_Source.docx','./materials/mas-private-communication/README.md','./materials/mas-private-communication/student-guide.md','./materials/mas-private-communication/instructor-guide.md',...Array.from({length:36},(_,i)=>`./materials/weekly-guides/week-${String(i+1).padStart(2,'0')}.md`),...Array.from({length:7},(_,i)=>`./materials/project-briefs/project-${i+1}.md`)];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async cache=>{await Promise.allSettled(PRECACHE.map(file=>cache.add(file)))}).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('cyber-course-academy-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const url=new URL(e.request.url);if(url.origin!==self.location.origin)return;e.respondWith((/\/(index\.html|app\.js|styles\.css|curriculum\.js)$/.test(url.pathname)?fetch(e.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return response}).catch(()=>caches.match(e.request)):caches.match(e.request).then(cached=>cached||fetch(e.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return response}))).catch(()=>caches.match('./index.html')))});
+/* Optional offline PWA shell; caches are isolated to this registration scope. */
+const CACHE_PREFIX='schoolyard-'+self.registration.scope+'-';
+const CACHE=CACHE_PREFIX+'2026-12-16-progress-v2';
+const PRECACHE=['./','./index.html','./styles.css','./layout-v4.css','./lab-upgrade.css','./mobile-school.css','./lab-upgrade.js','./progress-store.js','./app.js','./manifest.webmanifest','./assets/favicon.svg','./data/curriculum.js','./data/curriculum.json'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRECACHE))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(CACHE_PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET')return;
+ const url=new URL(e.request.url);
+ if(url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
+ e.respondWith(caches.open(CACHE).then(async cache=>{
+  const cached=await cache.match(e.request);
+  if(cached)return cached;
+  try{const res=await fetch(e.request);if(res.ok)await cache.put(e.request,res.clone());return res;}
+  catch{if(e.request.mode==='navigate')return await cache.match('./index.html')||Response.error();return Response.error();}
+ }));
+});
